@@ -1,0 +1,269 @@
+:root {
+    --primary: #9ecb8a; /* Logodagi yashil rangga moslashtirilgan */
+    --primary-dark: #7ab064;
+    --primary-light: #bde0ae;
+    --text-main: #2c3e23;
+    --text-muted: #5e7a51;
+    --bg-color: #f4f9f1;
+    --glass-bg: rgba(255, 255, 255, 0.7);
+    --glass-border: rgba(255, 255, 255, 0.4);
+    --glass-shadow: 0 8px 32px 0 rgba(158, 203, 138, 0.2);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Outfit', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    position: relative;
+}
+
+/* Background Animations */
+.background-elements {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    z-index: -1;
+}
+
+.blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.6;
+    animation: float 10s infinite ease-in-out alternate;
+}
+
+.blob-1 {
+    width: 400px;
+    height: 400px;
+    background: var(--primary-light);
+    top: -100px;
+    left: -100px;
+    animation-delay: 0s;
+}
+
+.blob-2 {
+    width: 500px;
+    height: 500px;
+    background: #d4eec6;
+    bottom: -150px;
+    right: -100px;
+    animation-delay: -5s;
+}
+
+@keyframes float {
+    0% { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(30px, 50px) scale(1.1); }
+}
+
+/* Main Container */
+.container {
+    width: 100%;
+    max-width: 500px;
+    padding: 20px;
+    z-index: 1;
+}
+
+/* Glassmorphism Card */
+.glass-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--glass-border);
+    border-radius: 24px;
+    padding: 40px;
+    text-align: center;
+    box-shadow: var(--glass-shadow);
+    transform: translateY(20px);
+    opacity: 0;
+    transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.8s ease;
+}
+
+.glass-card.visible {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+/* Logo Styling */
+.logo-container {
+    margin-bottom: 25px;
+}
+
+.logo-img {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin: 0 auto 15px auto;
+    display: block;
+    box-shadow: 0 10px 20px rgba(158, 203, 138, 0.3);
+}
+
+.logo-placeholder {
+    width: 90px;
+    height: 90px;
+    background: white;
+    border: 3px solid var(--primary);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto 15px auto;
+    color: var(--primary);
+    font-size: 40px;
+    font-weight: 700;
+    box-shadow: 0 10px 20px rgba(158, 203, 138, 0.3);
+    position: relative;
+    overflow: hidden;
+}
+
+.logo-placeholder::after {
+    content: '';
+    position: absolute;
+    width: 120%;
+    height: 120%;
+    border-radius: 50%;
+    border: 2px solid transparent;
+    border-top-color: var(--primary);
+    animation: spin 8s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+h1 {
+    font-size: 34px;
+    font-weight: 600;
+    letter-spacing: -0.5px;
+    margin-bottom: 8px;
+    color: var(--text-main);
+}
+
+.subtitle {
+    font-size: 16px;
+    color: var(--text-muted);
+    margin-bottom: 35px;
+    line-height: 1.5;
+}
+
+/* Features */
+.features {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 40px;
+    gap: 12px;
+}
+
+.feature-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    color: var(--primary-dark);
+    font-size: 14px;
+    font-weight: 500;
+    padding: 18px 10px;
+    background: rgba(255, 255, 255, 0.6);
+    border-radius: 16px;
+    flex: 1;
+    transition: all 0.3s ease;
+    border: 1px solid rgba(255,255,255,0.8);
+}
+
+.feature-item:hover {
+    transform: translateY(-5px);
+    background: white;
+    box-shadow: 0 10px 20px rgba(158, 203, 138, 0.15);
+}
+
+.feature-item i {
+    font-size: 24px;
+    color: var(--primary);
+}
+
+/* Telegram Button */
+.telegram-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    background: linear-gradient(135deg, #2AABEE, #229ED9);
+    color: white;
+    text-decoration: none;
+    padding: 18px 24px;
+    border-radius: 16px;
+    font-size: 18px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    box-shadow: 0 10px 20px rgba(42, 171, 238, 0.3);
+    position: relative;
+    overflow: hidden;
+}
+
+.telegram-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 25px rgba(42, 171, 238, 0.4);
+}
+
+.telegram-btn:active {
+    transform: translateY(1px);
+}
+
+.telegram-btn i {
+    font-size: 24px;
+}
+
+/* Pulse Animation for Button */
+.pulse {
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(42, 171, 238, 0.4);
+    }
+    70% {
+        box-shadow: 0 0 0 15px rgba(42, 171, 238, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(42, 171, 238, 0);
+    }
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+    .glass-card {
+        padding: 30px 20px;
+    }
+    
+    .features {
+        flex-direction: column;
+        gap: 15px;
+    }
+    
+    .feature-item {
+        flex-direction: row;
+        justify-content: center;
+        padding: 15px;
+    }
+    
+    h1 {
+        font-size: 28px;
+    }
+}
